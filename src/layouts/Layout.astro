@@ -4,13 +4,13 @@ const { minimal = false } = Astro.props as { minimal?: boolean };
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
-    <title>Astro Basics</title>
+    <title>Penguins Explorer</title>
   </head>
   <body class="bg-slate-50 text-slate-900">
     {!minimal && (
@@ -22,9 +22,9 @@ const { minimal = false } = Astro.props as { minimal?: boolean };
           </a>
           <nav class="hidden gap-3 md:flex">
             <a class="rounded-md px-3 py-1.5 hover:bg-white/10" href="/">Accueil</a>
-            <a class="rounded-md px-3 py-1.5 hover:bg-white/10" href="/species/Adelie">Espèces</a>
-            <a class="rounded-md px-3 py-1.5 hover:bg-white/10" href="/slider">Slider</a>
-            <a class="rounded-md px-3 py-1.5 hover:bg-white/10" href="/test-iframe">Iframe</a>
+            <a class="rounded-md px-3 py-1.5 hover:bg-white/10" href="/species/Adelie/">Espèces</a>
+            <a class="rounded-md px-3 py-1.5 hover:bg-white/10" href="/slider/">Slider</a>
+            <a class="rounded-md px-3 py-1.5 hover:bg-white/10" href="/test-iframe/">Iframe</a>
           </nav>
         </div>
       </header>
@@ -41,6 +41,7 @@ const { minimal = false } = Astro.props as { minimal?: boolean };
       </footer>
     )}
   </body>
+  
 </html>
 
 <style>
@@ -51,3 +52,4 @@ const { minimal = false } = Astro.props as { minimal?: boolean };
     height: 100%;
   }
 </style>
+
