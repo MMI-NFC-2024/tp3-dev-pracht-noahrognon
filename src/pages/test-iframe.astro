@@ -19,16 +19,19 @@ import Layout from "../layouts/Layout.astro";
     <a class="inline-flex items-center gap-2 rounded-lg bg-white px-3 py-1.5 text-slate-800 shadow ring-1 ring-slate-200 hover:bg-slate-50" href="/species/Adelie">Voir les espèces</a>
     <a class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-3 py-1.5 text-white shadow hover:bg-indigo-500" href="/slider">Voir le slider</a>
   </div>
-  <nav class="mb-6 flex flex-wrap items-center gap-2">
-    <a class="inline-flex items-center gap-2 rounded-full bg-indigo-600 px-3 py-1.5 text-white shadow hover:bg-indigo-500" href="/iframe/Adelie" target="speciesFrame">Adelie</a>
-    <a class="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-slate-700 shadow-sm ring-1 ring-slate-200 hover:bg-slate-50" href="/iframe/Gentoo" target="speciesFrame">Gentoo</a>
-    <a class="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-slate-700 shadow-sm ring-1 ring-slate-200 hover:bg-slate-50" href="/iframe/Chinstrap" target="speciesFrame">Chinstrap</a>
-  </nav>
+  <div class="mb-6">
+    <label for="species-iframe" class="mr-2 font-medium">Espèce:</label>
+    <select id="species-iframe" class="rounded-md border border-slate-300 bg-white px-3 py-1.5 shadow-sm">
+      <option value="Adelie" selected>Adelie</option>
+      <option value="Gentoo">Gentoo</option>
+      <option value="Chinstrap">Chinstrap</option>
+    </select>
+  </div>
   <iframe
     class="rounded-xl border border-slate-200 bg-white shadow-sm"
     name="speciesFrame"
     id="speciesFrame"
-    src="/iframe/Adelie"
+    src="/iframe/Adelie/"
     onload="resizeIframe(this)"
   ></iframe>
   <script>
@@ -41,5 +44,10 @@ import Layout from "../layouts/Layout.astro";
         iframe.style.height = min + "px"; // fallback PC
       }
     }
+    document.querySelector('#species-iframe')?.addEventListener('change', (evt) => {
+      const value = (evt.target).value;
+      const iframe = document.getElementById('speciesFrame');
+      if (iframe) iframe.src = '/iframe/' + value + '/';
+    });
   </script>
 </Layout>
