@@ -8,7 +8,7 @@ const embed = Astro.url.searchParams.has('embed');
     <h1 class="mb-4 text-3xl font-bold tracking-tight">Manchots Adelie</h1>
     <div class="mb-5">
       <label for="species" class="mr-2 font-medium">Espèce:</label>
-      <select id="species" class="rounded-md border border-slate-300 bg-white px-3 py-1.5 shadow-sm">
+      <select id="species" class="rounded-md border border-slate-300 bg-white px-3 py-1.5 shadow-sm" onchange="location.href='/species/' + this.value + '/'">
         <option value="Adelie" selected>Adelie</option>
         <option value="Gentoo">Gentoo</option>
         <option value="Chinstrap">Chinstrap</option>
@@ -33,7 +33,7 @@ const embed = Astro.url.searchParams.has('embed');
     <h1 class="mb-4 text-2xl font-bold tracking-tight">Adelie</h1>
     <div class="mb-4">
       <label for="species-embed" class="mr-2 font-medium">Espèce:</label>
-      <select id="species-embed" class="rounded-md border border-slate-300 bg-white px-3 py-1.5 shadow-sm">
+      <select id="species-embed" class="rounded-md border border-slate-300 bg-white px-3 py-1.5 shadow-sm" onchange="location.href='/species/' + this.value + '/?embed=1'">
         <option value="Adelie" selected>Adelie</option>
         <option value="Gentoo">Gentoo</option>
         <option value="Chinstrap">Chinstrap</option>
@@ -48,4 +48,3 @@ const embed = Astro.url.searchParams.has('embed');
     <GraphicSpecies species="Adelie" />
   </div>
 )}
-
