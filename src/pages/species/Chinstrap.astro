@@ -17,15 +17,13 @@ const embed = Astro.url.searchParams.has('embed');
     <script>
       document.querySelector("#species")?.addEventListener("change", (evt) => {
         const value = (evt.target).value;
-        const embed = new URLSearchParams(location.search).has("embed");
-        const suffix = embed ? "?embed=1" : "";
-        location.pathname = "/species/" + value + "/";
-        if (suffix) location.search = suffix;
+        const isEmbed = new URLSearchParams(location.search).has("embed");
+        location.href = "/species/" + value + "/" + (isEmbed ? "?embed=1" : "");
       });
     </script>
     <div class="mb-6 flex flex-wrap gap-3">
-      <a class="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-3 py-1.5 text-white shadow hover:bg-slate-800" href="/test-iframe">Retour à l’iframe</a>
-      <a class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-3 py-1.5 text-white shadow hover:bg-indigo-500" href="/slider">Retour au slider</a>
+      <a class="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-3 py-1.5 text-white shadow hover:bg-slate-800" href="/test-iframe/">Retour à l'iframe</a>
+      <a class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-3 py-1.5 text-white shadow hover:bg-indigo-500" href="/slider/">Retour au slider</a>
     </div>
     <GraphicSpecies species="Chinstrap" />
   </Layout>
@@ -50,6 +48,4 @@ const embed = Astro.url.searchParams.has('embed');
     <GraphicSpecies species="Chinstrap" />
   </div>
 )}
-
-
 
