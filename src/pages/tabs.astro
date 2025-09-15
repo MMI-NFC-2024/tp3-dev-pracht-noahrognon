@@ -1,0 +1,77 @@
+---
+import Layout from "../layouts/Layout.astro";
+import GraphicSpecies from "../components/GraphicSpecies.astro";
+---
+
+<Layout>
+  <style>
+    .tabs {
+      display: flex;
+      gap: .5rem;
+      margin-bottom: 1rem;
+    }
+    .tab[aria-selected="true"] {
+      background: rgb(79,70,229);
+      color: white;
+    }
+    .tab {
+      border: 1px solid rgb(226,232,240);
+      background: white;
+      color: rgb(30,41,59);
+      border-radius: .5rem;
+      padding: .375rem .75rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,.05);
+    }
+    .panel {
+      border: 1px solid rgb(226,232,240);
+      background: white;
+      border-radius: .75rem;
+      padding: 1rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,.05);
+    }
+  </style>
+
+  <div class="mb-5 flex flex-wrap gap-3">
+    <a class="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-3 py-1.5 text-white shadow hover:bg-slate-800" href="/">Retour à l'accueil</a>
+    <a class="inline-flex items-center gap-2 rounded-lg bg-white px-3 py-1.5 text-slate-800 shadow ring-1 ring-slate-200 hover:bg-slate-50" href="/species/Adelie/">Voir les espèces</a>
+  </div>
+
+  <div role="tablist" aria-label="Espèces" class="tabs">
+    <button role="tab" id="tab-adelie" aria-controls="panel-adelie" aria-selected="true" class="tab">Adelie</button>
+    <button role="tab" id="tab-gentoo" aria-controls="panel-gentoo" aria-selected="false" class="tab">Gentoo</button>
+    <button role="tab" id="tab-chinstrap" aria-controls="panel-chinstrap" aria-selected="false" class="tab">Chinstrap</button>
+  </div>
+
+  <section id="panel-adelie" role="tabpanel" aria-labelledby="tab-adelie" class="panel">
+    <h2 class="mb-2 text-2xl font-semibold">Adelie</h2>
+    <GraphicSpecies species="Adelie" />
+  </section>
+  <section id="panel-gentoo" role="tabpanel" aria-labelledby="tab-gentoo" class="panel" hidden>
+    <h2 class="mb-2 text-2xl font-semibold">Gentoo</h2>
+    <GraphicSpecies species="Gentoo" />
+  </section>
+  <section id="panel-chinstrap" role="tabpanel" aria-labelledby="tab-chinstrap" class="panel" hidden>
+    <h2 class="mb-2 text-2xl font-semibold">Chinstrap</h2>
+    <GraphicSpecies species="Chinstrap" />
+  </section>
+
+  <script>
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+    function activate(index) {
+      tabs.forEach((t, i) => t.setAttribute('aria-selected', i === index ? 'true' : 'false'));
+      panels.forEach((p, i) => p.toggleAttribute('hidden', i !== index));
+      tabs[index].focus();
+    }
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => activate(i));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') activate((i + 1) % tabs.length);
+        if (e.key === 'ArrowLeft') activate((i - 1 + tabs.length) % tabs.length);
+      });
+    });
+  </script>
+</Layout>
+
